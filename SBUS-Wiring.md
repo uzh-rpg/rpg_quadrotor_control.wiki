@@ -1,0 +1,1 @@
+This will explain how to connect an FPV flight controller and RC Receiver etc.
