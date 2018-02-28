@@ -1,6 +1,6 @@
 ### Installation
 
-TODO
+* [Installation Guide](wiki/Installation-Guide)
 
 ### Usage
 
