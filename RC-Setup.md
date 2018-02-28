@@ -1,0 +1,1 @@
+How to set up a FrSky Taranis to be used with our framework
