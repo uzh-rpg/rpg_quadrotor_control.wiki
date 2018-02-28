@@ -10,6 +10,7 @@ TODO
 
 * [SBUS Protocol](wiki/SBUS-Protocol)
 * [Wiring](wiki/SBUS-Wiring)
+* [RC Setup](wiki/RC-Setup)
 
 ### Vbat Thrust Calibration
 
