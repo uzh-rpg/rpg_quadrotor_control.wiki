@@ -4,7 +4,7 @@ TODO
 
 ### Usage
 
-TODO
+* [Basic Usage](wiki/Basic-Usage)
 
 ### SBUS Bridge
 
