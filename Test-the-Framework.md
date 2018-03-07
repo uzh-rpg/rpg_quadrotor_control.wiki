@@ -1,0 +1,1 @@
+How to run the integration test and a simulation where you can fly with a gamepad and send go to poses.
