@@ -1,6 +1,7 @@
 ### Installation
 
 * [Installation Guide](wiki/Installation-Guide)
+* [Test the Framework](wiki/Test-the-Framework)
 
 ### Usage
 
