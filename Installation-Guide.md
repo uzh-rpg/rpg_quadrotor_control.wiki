@@ -2,4 +2,4 @@
 * Dependencies
 * Main installation
 * sudo usermod -aG dialout $USER
-* [Test the Framework](wiki/Test-the-Framework)
+* [[Test the Framework|Test-the-Framework]]
