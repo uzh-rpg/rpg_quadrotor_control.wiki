@@ -31,6 +31,15 @@ We strongly recommend to set up ssh keys with github to simplify your workflow. 
 [[https://github.com/uzh-rpg/rpg_quadrotor_control/wiki/images/ssh_link.png|alt=ssh_link]]
 
 ### Install Dependencies
+
+##### Gazebo
+To install Gazebo checkout out their [documentation](http://gazebosim.org/tutorials/?tut=ros_wrapper_versions)
+
+Or in short
+* ROS Kinetic and newer: use Gazebo version 7.x `sudo apt-get install gazebo7`
+* ROS Indigo: use Gazebo version 2.x `sudo apt-get install gazebo2`
+
+##### ROS Dependencies
 TODO: complete this list
 ```
 sudo apt-get install ros-$ROS_DISTRO-joy
