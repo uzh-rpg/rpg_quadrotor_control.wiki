@@ -6,7 +6,9 @@ You can also run the integration test locally to make sure everything is working
 This is also the first step to test your [[installation|Installation-Guide]] and the code of the [integration test](https://github.com/uzh-rpg/rpg_quadrotor_control/tree/master/test/rpg_quadrotor_integration_test) serves as a starting point to develop your own applications for our framework. So let's build and run the integration test locally.
 
 ### Build
-Build and run the integration with: `catkin run_tests --no-deps rpg_quadrotor_integration_test`
+Build and run the integration with: 
+
+`catkin run_tests --no-deps rpg_quadrotor_integration_test`
 
 This will first build the integration test and run it directly.
 
@@ -17,7 +19,9 @@ Right click on the `rpg_quadrotor_integration_test` project and select propertie
 Select the drop down menu of the hammer symbol in the Eclipse toolbar and select test.
 
 ### Run
-If you have built the integration test already and just want to run it you can do so with: `rostest rpg_quadrotor_integration_test rpg_quadrotor_integration_test.launch`
+If you have built the integration test already and just want to run it you can do so with: 
+
+`rostest rpg_quadrotor_integration_test rpg_quadrotor_integration_test.launch`
 
 ### Expected Result
 If the integration test is working correctly you should see a Gazebo simulation environment like this
