@@ -1,5 +1,7 @@
 ## Contribute to the Wiki
 
+If you are using this repository, please help improving its wiki and keep it up to date, thanks.
+
 #### Adding Links
 
 * Internal Links: `[[How to Contribute|How-to-Contribute]]`
