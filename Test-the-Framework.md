@@ -26,6 +26,8 @@ If you have built the integration test already and just want to run it you can d
 ### Expected Result
 If the integration test is working correctly you should see a Gazebo simulation environment like this
 
+[[https://github.com/uzh-rpg/rpg_quadrotor_control/blob/master/images/integration_test.png|alt=integration_test]]
+
 where the quadrotor is taking of, performs a couple of different maneuvers, and lands again.
 
 ## Basic Simulation
