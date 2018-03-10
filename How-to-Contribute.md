@@ -16,7 +16,7 @@ To add images to this wiki, first clone the wiki:
 Then add the images to the `rpg_quadrotor_control.wiki/images/` folder and add, commit, and push them.
 After this, you can embed the images with 
 
-`[[https://github.com/uzh-rpg/rpg_quadrotor_control/wiki/images/YOUR_IMAGE.png|alt=ALTERNATIVE_TEXT]]`
+`[[https://github.com/uzh-rpg/rpg_quadrotor_control/wiki/images/YOUR_IMAGE.PNG|alt=ALTERNATIVE_TEXT]]`
 
 ## Contribute to the Code
 
