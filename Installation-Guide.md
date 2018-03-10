@@ -34,5 +34,5 @@ catkin config --init --mkdirs --extend /opt/ros/<ROS VERSION> --merge-devel --cm
 
 ### Set up SSH keys
 We strongly recommend to set up ssh keys with github to simplify your workflow. You can do so by following the instructions on [how to set up an ssh key](https://help.github.com/articles/generating-an-ssh-key/). Henceforth, always clone repositories using the ssh url:
-![screenshot from 2016-04-26 10 47 37](https://cloud.githubusercontent.com/assets/4147796/14812234/92d399c0-0b9c-11e6-9a4d-c1c41d6fe0ac.png)
+[[https://github.com/uzh-rpg/rpg_quadrotor_control/wiki/images/ssh_link.png|alt=ssh_link]]
 ```
