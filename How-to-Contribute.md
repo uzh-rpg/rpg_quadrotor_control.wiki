@@ -2,10 +2,20 @@
 
 #### Adding Links
 
+* Internal Links: `[[How to Contribute|How-to-Contribute]]`
+(Compared to the method for external links below, this has the advantage that broken links are immediately marked red.)
+* External Links: `[Text](https://github.com/uzh-rpg/rpg_quadrotor_control)`
 
 #### Adding Images
+To add images to this wiki, first clone the wiki:
+
 `git clone git@github.com:uzh-rpg/rpg_quadrotor_control.wiki.git`
+
+Then add the images to the `rpg_quadrotor_control.wiki/images/` folder and add, commit, and push them.
+After this, you can embed the images with 
 
 `[[https://github.com/uzh-rpg/rpg_quadrotor_control/wiki/images/YOUR_IMAGE.png|alt=ALTERNATIVE_TEXT]]`
 
 ## Contribute to the Code
+
+Simply, fork this repository, make your changes, and send us a pull request with them.
