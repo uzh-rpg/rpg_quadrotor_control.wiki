@@ -10,12 +10,6 @@ git config --global color.ui true
 ### Get ROS
 This framework is based on the Robot Operating System ([ROS](http://www.ros.org/)) and you therefore first need to install it by following the steps described in the [ROS Installation](http://wiki.ros.org/ROS/Installation).
 
-* ROS workspace
-* Dependencies
-* Main installation
-* sudo usermod -aG dialout $USER
-* [[Test the Framework|Test-the-Framework]]
-
 ### Get catkin tools
 Get catkin tools with the following commands:
 ```
@@ -35,4 +29,36 @@ catkin config --init --mkdirs --extend /opt/ros/<ROS VERSION> --merge-devel --cm
 ### Set up SSH keys
 We strongly recommend to set up ssh keys with github to simplify your workflow. You can do so by following the instructions on [how to set up an ssh key](https://help.github.com/articles/generating-an-ssh-key/). Henceforth, always clone repositories using the ssh url:
 [[https://github.com/uzh-rpg/rpg_quadrotor_control/wiki/images/ssh_link.png|alt=ssh_link]]
+
+### Install Dependencies
+
+### Main Installation
+Install [vcstool](https://github.com/dirk-thomas/vcstool):
 ```
+sudo apt-get install python-vcstool
+```
+Clone this repository:
+```
+cd catkin_ws/src
+git clone git@github.com:uzh-rpg/rpg_quadrotor_control.git
+```
+Clone dependencies:
+```
+vcs-import < rpg_quadrotor_control/dependencies.yaml
+```
+Make sure the GUIs in your rqt cache ar updated:
+```
+rm ~/.config/ros.org/rqt_gui.ini
+```
+Build:
+```
+catkin build
+```
+If you are using the [sbus_bridge](https://github.com/uzh-rpg/rpg_quadrotor_control/tree/master/bridges/sbus_bridge), add your user to the dialout group:
+```
+sudo usermod -aG dialout $USER
+```
+If you are using GPIO or ADC functionalities from the [rpg_single_board_io](https://github.com/uzh-rpg/rpg_single_board_io) repository, follow the set up instructions in its [readme](https://github.com/uzh-rpg/rpg_single_board_io/blob/master/README.md).
+
+### Test the Framework
+To test you installation, follow the [[Test the Framework|Test-the-Framework]] instructions.
