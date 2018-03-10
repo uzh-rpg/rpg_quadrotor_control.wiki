@@ -8,6 +8,10 @@
 * [[Overview and Concepts|Overview-and-Concepts]]
 * [[Basic Usage|Basic-Usage]]
 
+### Contribute
+
+* [[How to Contribute|How-to-Contribute]]
+
 ### SBUS Bridge
 
 * [[SBUS Protocol|SBUS-Protocol]]
