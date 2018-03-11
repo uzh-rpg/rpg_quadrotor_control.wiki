@@ -15,7 +15,7 @@ This will first build the integration test and run it directly.
 ##### Build in Eclipse
 Alternatively, if you are using Eclipse you can build the integration test after the following steps:
 
-Right click on the `rpg_quadrotor_integration_test` project and select properties. Select `C/C++ Build` and click on `Manage Configurations...`. Click `New...` and give it the name `test` then click `OK`. From the drop down menu in `Configuration:` select the `test` configuration you just created and then add `tests` at the end of the `Build command:`, then click `OK`.
+Right click on the `rpg_quadrotor_integration_test` project and select `properties`. Select `C/C++ Build` and click on `Manage Configurations...`. Click `New...` and give it the name `test` then click `OK`. From the drop down menu in `Configuration:` select the `test` configuration you just created and then add `tests` at the end of the `Build command:`, then click `OK`.
 Select the drop down menu of the hammer symbol in the Eclipse toolbar and select test.
 
 ### Run
