@@ -52,7 +52,7 @@ sudo apt-get install python-vcstool
 ```
 Clone this repository:
 ```
-cd catkin_ws/src
+cd ~/catkin_ws/src
 git clone git@github.com:uzh-rpg/rpg_quadrotor_control.git
 ```
 Clone dependencies:
