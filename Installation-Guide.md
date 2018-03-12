@@ -42,6 +42,8 @@ Or in short
 ##### ROS Dependencies
 TODO: complete this list
 ```
+sudo apt-get install ros-$ROS_DISTRO-octomap-msgs
+sudo apt-get install ros-$ROS_DISTRO-octomap-ros
 sudo apt-get install ros-$ROS_DISTRO-joy
 ```
 
