@@ -59,7 +59,7 @@ Clone dependencies:
 ```
 vcs-import < rpg_quadrotor_control/dependencies.yaml
 ```
-Make sure the GUIs in your rqt cache ar updated:
+Make sure the GUIs in your rqt cache are updated (Don't worry if this outputs an error because the file could not be found, we just want to remove it if it is already there):
 ```
 rm ~/.config/ros.org/rqt_gui.ini
 ```
