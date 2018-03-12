@@ -23,7 +23,7 @@ Create a catkin workspace with the following commands by replacing `<ROS VERSION
 cd
 mkdir -p catkin_ws/src
 cd catkin_ws
-catkin config --init --mkdirs --extend /opt/ros/<ROS VERSION> --merge-devel --cmake-args -DCMAKE_BUILD_TYPE=Release
+catkin config --init --mkdirs --extend /opt/ros/$ROS_DISTRO --merge-devel --cmake-args -DCMAKE_BUILD_TYPE=Release
 ```
 
 ### Set up SSH keys
