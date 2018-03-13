@@ -40,13 +40,9 @@ Or in short
 * ROS Indigo: use Gazebo version 2.x `sudo apt-get install gazebo2`
 
 ##### ROS Dependencies
-TODO: complete this list
+Install system and ROS dependencies:
 ```
-sudo apt-get install libgoogle-glog-dev
-sudo apt-get install protobuf-compiler
-sudo apt-get install ros-$ROS_DISTRO-octomap-msgs
-sudo apt-get install ros-$ROS_DISTRO-octomap-ros
-sudo apt-get install ros-$ROS_DISTRO-joy
+sudo apt-get install libgoogle-glog-dev protobuf-compiler ros-$ROS_DISTRO-octomap-msgs ros-$ROS_DISTRO-octomap-ros ros-$ROS_DISTRO-joy
 ```
 
 ### Main Installation
@@ -70,6 +66,11 @@ rm ~/.config/ros.org/rqt_gui.ini
 Build:
 ```
 catkin build
+```
+Add sourcing of your catkin workspace to your `.bashrc` file:
+```
+echo "source ~/catkin_ws/devel/setup.bash" >> ~/.bashrc
+source ~/.bashrc
 ```
 If you are using the [sbus_bridge](https://github.com/uzh-rpg/rpg_quadrotor_control/tree/master/bridges/sbus_bridge), add your user to the dialout group:
 ```
