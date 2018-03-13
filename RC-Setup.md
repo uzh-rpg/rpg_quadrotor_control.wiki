@@ -2,6 +2,8 @@
 
 TODO: How to set up a FrSky Taranis to be used with our framework
 
+TODO: [Bind receiver](https://youtu.be/zcsCMYU7--M)
+
 ## FrSky XSR Receiver Hack
 
 We recommend using a FrSky XSR receiver if you want to have to possibility to take over with a remote control while using our control framework.
