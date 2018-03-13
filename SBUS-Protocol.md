@@ -1,20 +1,45 @@
-This will explain the SBUS Protocol
+The SBUS Protocol is a serial protocol that was developed by [Futaba](https://www.futabarc.com/) for hobby remote control applications.
+It is derived from the RS232 protocol but the voltage levels are inverted.
+The protocol provides 16 channels of 11 bits each, two digital channels, and two flags for "frame lost" and "failsafe".
 
-##### Serial port specs:
-* 100'000 Baud rate (non standard!)
-* 1 start bit (normally low)
-* 8 Data bits
-* 1 even parity bit (In the case of even parity, for a given set of bits, the occurrences of bits whose value is 1 is counted. If that count is odd, the parity bit value is set to 1, making the total count of occurrences of 1s in the whole set (including the parity bit) an even number. If the count of 1s in a given set of bits is already even, the parity bit's value is 0.)
-* 2 stop bits (normally high)
-* (8E2)
-* Logic is inverted
+#### For SBUS, a serial port has to be configured as follows:
+* 100'000 Baud rate (this is a non standard baud rate!)
+* 8E2 configuration, i.e.:
+  - 1 start bit (low **TODO**: check what is low/high for sbus)
+  - 8 Data bits
+  - 1 Even parity bit
+  - 2 Stop bits (high **TODO**: check what is low/high for sbus)
 
-##### Protocol specs:
-* 25 Bytes message (takes 3ms to be transmitted)
-* 1 Header byte (0x0F)
+**Note:** The voltage levels of SBUS are inverted. **TODO**: What does this mean?
+
+**Note:** Even parity means that, for a given set of bits, the occurrences of bits whose value is 1 is counted. If that count is odd, the parity bit value is set to 1, making the total count of occurrences of 1s in the whole set (including the parity bit) an even number. If the count of 1s in a given set of bits is already even, the parity bit's value is 0.
+
+#### SBUS Protocol
+A single SBUS message is 25 bytes long an therefore, with the configuration described above, takes 3ms to be transmitted.
+It consists of the following bytes:
+* 1 Header byte 11110000b (0xF0)
 * 16 * 11 bit channels -> 22 bytes
-* 1 Byte with two digital channels (ch 17, 18) and flags
-* 1 Footer byte (0x00)
+* 1 Byte with two digital channels (channel 17 and 18) and "frame lost" and "failsafe" flags
+* 1 Footer byte 00000000b (0x00)
 
-##### Channels
-* min (192) / max (1792) values and how they are mapped in betaflight -> [1000, 2000]
+Each byte is composed of 8 bits with IDs as follows [7 6 5 4 3 2 1 0] where bit 0 is the least significant bit.
+The data of the 16 channels are distributed onto the 22 data bytes starting with the least significant bit of channel 1 as follows (using the notation CHANNEL.BIT_ID):
+* data byte 0: [1.7  1.6  1.5   1.4  1.3  1.2   1.1  1.0]
+* data byte 1: [2.4  2.3  2.2   2.1  2.0  1.10  1.9  1.8]
+* data byte 2: [3.1  3.0  2.10  2.9  2.8  2.7   2.6  2.5]
+* data byte 3: ...
+
+The digital channels and flag bytes is composed as:
+* flag byte: [0  0  0  0  failsafe  frame_lost  ch18 ch17]
+
+Since the least significant bit is sent first over the serial port, the following bit sequence is transmitted:
+```
+shhhhhhhhpss | s 1.0 1.1 1.2 1.3 1.4 1.5 1.6 1.7 pss | s 1.8 1.9 1.10 2.1 2.2 2.3 2.4 pss | ...
+```
+
+* **TODO**: Oscilloscope image (validate that least significant bit is sent first -> e.g. check frame lost flag bit)
+
+#### Channel Values
+* Each of the 16 channels use values in the range of 192 - 1792 which are mapped linearly in the [[Betaflight Firmware|Betaflight-Firmware]] to values in the range 1000 - 2000.
+These values in the range [1000, 2000] are also what can be observed in the Betaflight Configurator's Receiver tab.
+Note that e.g. a [[Taranis|RC-Setup]] transmitter sends values in a slightly larger range than [192, 1792] but these values will later be cropped.
