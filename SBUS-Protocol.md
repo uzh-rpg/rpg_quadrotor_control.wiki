@@ -17,4 +17,4 @@ This will explain the SBUS Protocol
 * 1 Footer byte (0x00)
 
 ##### Channels
-* min / max values and how they are mapped in betaflight
+* min (192) / max (1792) values and how they are mapped in betaflight -> [1000, 2000]
