@@ -19,6 +19,12 @@ Then navigate to the `CLI` tab which should bring you to the following view:
 Then copy all the text from the [parameter file we provide](https://github.com/uzh-rpg/rpg_quadrotor_control/blob/master/bridges/sbus_bridge/fc_settings/lumenier_f4_aio_betaflight_rpg.txt) with the SBUS bridge, paste it into the command line in the `CLI` tab of the Betaflight Configurator and hit `Enter`.
 Wait until all the parameters are set, then type `save` into the command line and hit `Enter`.
 The flight controller will reboot and should be set up to be used with the SBUS bridge.
+Note that the most important settings for working smoothly with our SBUS bridge are the rate curves which determine how SBUS commands are translated into body-rate commands in the firmware.
+These curves are set by parameters as described above but can still be inspected in the `PID Tuning` tab in the Betaflight Configurator.
+We require these curves to be linear and the respective maximum values to correspond to the the `max_roll_rate`, `max_pitch_rate`, and `max_yaw_rate` parameters set in the [SBUS bridge parameters](https://github.com/uzh-rpg/rpg_quadrotor_control/blob/master/bridges/sbus_bridge/parameters/default.yaml) as indicated in the image below:
+[[https://github.com/uzh-rpg/rpg_quadrotor_control/wiki/images/betaflight_rate_settings.png|alt=betaflight_rate_settings]]
+
+
 If everything is connected as described in our [[wiring guide|SBUS-Wiring]], you should also be able to monitor what the SBUS bridge is sending by navigating to the `Receiver` tab in the Betaflight Configurator once the SBUS bridge is running.
 
 #### Data Logging
