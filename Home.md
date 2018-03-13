@@ -16,7 +16,7 @@
 
 * [[SBUS Protocol|SBUS-Protocol]]
 * [[RC Setup|RC-Setup]]
-* [[Wiring|SBUS-Wiring]]
+* [[Components and Wiring|SBUS-Wiring]]
 * [[Betaflight Firmware|Betaflight-Firmware]]
 
 ### Vbat Thrust Calibration
