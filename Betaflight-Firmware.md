@@ -2,7 +2,9 @@ Install Betaflight Configurator: https://github.com/betaflight/betaflight-config
 
 Betaflight Firmware: https://github.com/betaflight/betaflight
 
-Flashing the Firmware: https://github.com/martinbudden/betaflight/blob/master/docs/USB%20Flashing.md
+Flashing the Firmware Setup: https://github.com/martinbudden/betaflight/blob/master/docs/USB%20Flashing.md
+
+Flashing: https://youtu.be/Gh-KxmzFiqA
 
 Blackbox Log Viewer: https://github.com/betaflight/blackbox-log-viewer
 
