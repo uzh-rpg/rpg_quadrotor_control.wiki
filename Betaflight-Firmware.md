@@ -12,7 +12,14 @@ To flash the Betaflight Firmware onto your flight controller, first do the setup
 #### Apply our Parameters
 Some of the [parameters](https://github.com/uzh-rpg/rpg_quadrotor_control/blob/master/bridges/sbus_bridge/parameters/default.yaml) set in the SBUS bridge need to correspond to the settings made on the flight controller in the Betaflight Firmware.
 We provide the Betaflight parameters that should be used together with the default settings of the SBUS bridge.
-To apply these parameters, connect your flight controller to your computer with an USB cable, then start the Betaflight Configurator and press `Connect` in the top right corner.  
+To apply these parameters, connect your flight controller to your computer with an USB cable, then start the Betaflight Configurator and press `Connect` in the top right corner.
+Then navigate to the `CLI` tab which should bring you to the following view:
+[[https://github.com/uzh-rpg/rpg_quadrotor_control/wiki/images/betaflight_configurator.png|alt=betaflight_configurator]]
+
+Then copy all the text from the [parameter file we provide](https://github.com/uzh-rpg/rpg_quadrotor_control/blob/master/bridges/sbus_bridge/fc_settings/lumenier_f4_aio_betaflight_rpg.txt) with the SBUS bridge, paste it into the command line in the `CLI` tab of the Betaflight Configurator and hit `Enter`.
+Wait until all the parameters are set, then type `save` into the command line and hit `Enter`.
+The flight controller will reboot and should be set up to be used with the SBUS bridge.
+If everything is connected as described in our [[wiring guide|SBUS-Wiring]], you should also be able to monitor what the SBUS bridge is sending by navigating to the `Receiver` tab in the Betaflight Configurator once the SBUS bridge is running.
 
 #### Data Logging
 Betaflight is able to log flight data which might help you for debugging and filter tuning etc.
