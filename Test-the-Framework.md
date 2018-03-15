@@ -39,6 +39,9 @@ roslaunch rpg_rotors_interface quadrotor_empty_world.launch
 and you should see an environment that looks like this:
 [[https://github.com/uzh-rpg/rpg_quadrotor_control/wiki/images/simulation.png|alt=simulation]]
 
-[[Overview and Concepts|Overview-and-Concepts]]
+To fly the quadrotor first press the `Connect` button to connect the gui, then the `Arm Bridge` button to enable sending commands to the vehicle and then `Start`.
+Once the quadrotor hovers you can test the other features of the gui while also getting feedback from the quadrotor directly in the gui.
+For more information on how things work and what happens behind the scenes check out the [[Overview and Concepts|Overview-and-Concepts]] section.
 
-TODO: How to run a simulation where you can fly with a gamepad and send go to poses.
+In this basic simulation you can also fly the quadrotor around by connecting a gamepad to you computer.
+For more details on how to use the gamepad during simulation and real quadrotor flight check out the [[Basic Usage|Basic-Usage]] section.
