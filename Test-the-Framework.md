@@ -32,4 +32,13 @@ where the quadrotor is taking of, performs a couple of different maneuvers, and 
 
 ## Basic Simulation
 
+To start a basic simulation of a quadrotor that is control by our framework launch the following:
+```
+roslaunch rpg_rotors_interface quadrotor_empty_world.launch
+```
+and you should see an environment that looks like this:
+[[https://github.com/uzh-rpg/rpg_quadrotor_control/wiki/images/simulation.png|alt=simulation]]
+
+[[Overview and Concepts|Overview-and-Concepts]]
+
 TODO: How to run a simulation where you can fly with a gamepad and send go to poses.
