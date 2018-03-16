@@ -5,12 +5,12 @@ The protocol provides 16 channels of 11 bits each, two digital channels, and two
 #### For SBUS, a serial port has to be configured as follows:
 * 100'000 Baud rate (this is a non standard baud rate!)
 * 8E2 configuration, i.e.:
-  - 1 start bit (low **TODO**: check what is low/high for sbus)
+  - 1 start bit
   - 8 Data bits
   - 1 Even parity bit
-  - 2 Stop bits (high **TODO**: check what is low/high for sbus)
+  - 2 Stop bits
 
-**Note:** The voltage levels of SBUS are inverted. **TODO**: What does this mean?
+**Note:** The voltage levels of SBUS are inverted. So while a `0` with a normal serial port is encoded with a `low` voltage, it is encoded with a `high` voltage with SBUS.
 
 **Note:** Even parity means that, for a given set of bits, the occurrences of bits whose value is 1 is counted. If that count is odd, the parity bit value is set to 1, making the total count of occurrences of 1s in the whole set (including the parity bit) an even number. If the count of 1s in a given set of bits is already even, the parity bit's value is 0.
 
