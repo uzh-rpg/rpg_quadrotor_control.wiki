@@ -17,7 +17,7 @@ The protocol provides 16 channels of 11 bits each, two digital channels, and two
 #### SBUS Protocol
 A single SBUS message is 25 bytes long an therefore, with the configuration described above, takes 3ms to be transmitted.
 It consists of the following bytes:
-* 1 Header byte 11110000b (0xF0)
+* 1 Header byte 00001111b (0x0F)
 * 16 * 11 bit channels -> 22 bytes
 * 1 Byte with two digital channels (channel 17 and 18) and "frame lost" and "failsafe" flags
 * 1 Footer byte 00000000b (0x00)
