@@ -26,4 +26,4 @@ TODO
 
 ### RPG Quadrotor Setup
 
-TODO
+* [[RPG Quadrotor Setup|RPG-Quadrotor-Setup]]
