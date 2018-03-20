@@ -22,7 +22,7 @@
 
 ### Vbat Thrust Calibration
 
-TODO
+* [[Vbat Thrust Calibration|Vbat-Thrust-Calibration]]
 
 ### RPG Quadrotor Setup
 
