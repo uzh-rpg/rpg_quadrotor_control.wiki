@@ -41,6 +41,8 @@ The gamepad needs to be set to `XInput` and then the inputs are mapped as follow
 
 [[https://github.com/uzh-rpg/rpg_quadrotor_control/wiki/images/gamepad.jpg|alt=gamepad]]
 
+With the joysticks you are effectively sending velocity commands to the autopilot. Once you let go, the quadrotor will smoothly go back to a hover state.
+
 ### Usage on Real Quadrotors
 
 ### How to use a Taranis Remote Control
