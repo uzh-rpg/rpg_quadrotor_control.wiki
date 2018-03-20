@@ -44,3 +44,5 @@ The gamepad needs to be set to `XInput` and then the inputs are mapped as follow
 ### Usage on Real Quadrotors
 
 ### How to use a Taranis Remote Control
+
+This requires a Taranis remote control to be set up as explained on the [[RC Setup|RC-Setup]] page.
