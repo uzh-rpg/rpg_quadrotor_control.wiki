@@ -49,4 +49,6 @@ To fly a real quadrotor that is assembled and connected as described on the [[Co
 
 ## How to use a Taranis Remote Control
 
-This requires a Taranis remote control to be set up as explained on the [[RC Setup|RC-Setup]] page.
+This requires a Taranis remote control to be set up as explained on the [[RC Setup|RC-Setup]] page and a running [[SBUS bridge|SBUS-Bridge-Overview]] with components connected as described on the [[Wiring|SBUS-Wiring]] page. One this is set up as explained you may use the two sticks and the following three switches for contorlling the quadrotor:
+
+* The `SF` switch is the arm switch that enables you to fly the quadrotor manually or take over during autonomous flight. If the quadrotor is off you can flip this switch up and fly it manually. Note that as soon as you flip it up, the propellers start spinning in idle. Also note that if you flip it up while the throttle is not in its zero position, the flight controller will not arm. During autonomous flight you may take over manual control by flipping the `SF` switch up **while being in a roughly hover throttle position**. If you land the quadrotor manually, make sure to `Off` the autopilot before switching the `SF` switch back. If the quadrotor still has a valid state estimate and you flip the `SF` switch back during flight, the quadrotor goes into an autonomous hover flight at its current position.
