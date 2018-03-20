@@ -1,4 +1,4 @@
-### RPG Quadrotor GUI
+## RPG Quadrotor GUI
 
 We provide a quadrotor GUI which looks as follows:
 
@@ -33,7 +33,7 @@ Below the buttons, you get feedback from the autopilot which helps you knowing w
 * The `State Estimate` provides the information about the `frame id` which the autopilot uses to apply different behaviours. It also provides the estimated position, velocity, orientation, and body rates.
 * The `Reference State` provides information about the current reference state that is used, together with the state estimate, to compute the control commands in the autopilot. It tells you the reference position, velocity, acceleration (from a reference trajectory, i.e., without gravity), and heading.
 
-### Gamepad
+## Gamepad
 
 We are using [Logitech F710](https://www.logitechg.com/en-us/product/f710-wireless-gamepad#featuresAnchor) Gamepads to command quadrotors manually.
 For the gamepad to work as intended it requires a `joy_node` and a `manual_flight_assistant` to be started as it is e.g. the case in our [basic simulation launch file](https://github.com/uzh-rpg/rpg_quadrotor_control/blob/master/simulation/rpg_rotors_interface/launch/basics/base_quad_simulation.launch).
@@ -43,8 +43,10 @@ The gamepad needs to be set to `XInput` and then the inputs are mapped as follow
 
 With the joysticks you are effectively sending velocity commands to the autopilot. Once you let go, the quadrotor will smoothly go back to a hover state.
 
-### Usage on Real Quadrotors
+## Usage on Real Quadrotors
 
-### How to use a Taranis Remote Control
+To fly a real quadrotor that is assembled and connected as described on the [[Components and Wiring|SBUS-Wiring]] one can launch the provided [example launch files](https://github.com/uzh-rpg/rpg_quadrotor_control/tree/master/quad_launch_files) to get started. They might need some adaptation to your setup so go through the nodes that are started and check the parameters. The [base_computer_example.launch](https://github.com/uzh-rpg/rpg_quadrotor_control/blob/master/quad_launch_files/launch/base_computer_example.launch) launch file starts the gamepad driver and the quadrotor GUI on your base computer. The [real_quad_example.launch](https://github.com/uzh-rpg/rpg_quadrotor_control/blob/master/quad_launch_files/launch/real_quad_example.launch) launch file is an example for starting all the necessary nodes on the quadrotor's onboard computer including an autpilot and an SBUS bridge.
+
+## How to use a Taranis Remote Control
 
 This requires a Taranis remote control to be set up as explained on the [[RC Setup|RC-Setup]] page.
