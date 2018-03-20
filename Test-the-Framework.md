@@ -24,7 +24,7 @@ If you have built the integration test already and just want to run it you can d
 `rostest rpg_quadrotor_integration_test rpg_quadrotor_integration_test.launch`
 
 ### Expected Result
-If the integration test is working correctly you should see a Gazebo simulation environment like this
+If the integration test is working correctly you should see a Gazebo simulation environment like this:
 
 [[https://github.com/uzh-rpg/rpg_quadrotor_control/wiki/images/integration_test.png|alt=integration_test]]
 
@@ -37,6 +37,7 @@ To start a basic simulation of a quadrotor that is control by our framework laun
 roslaunch rpg_rotors_interface quadrotor_empty_world.launch
 ```
 and you should see an environment that looks like this:
+
 [[https://github.com/uzh-rpg/rpg_quadrotor_control/wiki/images/simulation.png|alt=simulation]]
 
 To fly the quadrotor first press the `Connect` button to connect the gui, then the `Arm Bridge` button to enable sending commands to the vehicle and then `Start`.
