@@ -28,6 +28,7 @@ catkin config --init --mkdirs --extend /opt/ros/$ROS_DISTRO --merge-devel --cmak
 
 ### Set up SSH keys
 We strongly recommend to set up ssh keys with github to simplify your workflow. You can do so by following the instructions on [how to set up an ssh key](https://help.github.com/articles/generating-an-ssh-key/). Henceforth, always clone repositories using the ssh url:
+
 [[https://github.com/uzh-rpg/rpg_quadrotor_control/wiki/images/ssh_link.png|alt=ssh_link]]
 
 ### Install Dependencies
