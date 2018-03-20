@@ -20,4 +20,4 @@ After this, you can embed the images with
 
 ## Contribute to the Code
 
-Simply, fork this repository (or create a branch if you are a colaborator), make your changes, and send us a pull request with them.
+Simply, fork this repository (or create a branch if you are a collaborator), make your changes, and send us a pull request with them.
