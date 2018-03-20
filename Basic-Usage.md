@@ -26,6 +26,12 @@ Check out the [[Overview and Concepts|Overview-and-Concepts]] page for more deta
 
 ##### Feedback
 
+Below the buttons, you get feedback from the autopilot which helps you knowing what the system is doing.
+
+* The `Autopilot Status` provides the autopilot's state which is among the states defined [here](https://github.com/uzh-rpg/rpg_quadrotor_control/blob/master/control/autopilot/include/autopilot/autopilot_states.h), it tells you how many trajectories the autopilot has in its queue and how long their total execution still lasts. Finally, it tells you what control command delay is set and how long the control computation took (This is typically way below a millisecond for the [position controller](https://github.com/uzh-rpg/rpg_quadrotor_control/tree/master/control/position_controller)).
+* The `Low-Level Status` provides information from the low level controller which is published by the used bridge. It tells you the battery voltage as well as the battery state and the low level control mode as defined in the [LowLevelFeedback](https://github.com/uzh-rpg/rpg_quadrotor_common/blob/master/quadrotor_msgs/msg/LowLevelFeedback.msg) message.
+* The `State Estimate` provides the information about the `frame id` which the autopilot uses to apply different behaviours. It also provides the estimated position, velocity, orientation, and body rates.
+* The `Reference State` provides information about the current reference state that is used, together with the state estimate, to compute the control commands in the autopilot. It tells you the reference position, velocity, acceleration (from a reference trajectory, i.e., without gravity), and heading.
 
 ### Gamepad
 
