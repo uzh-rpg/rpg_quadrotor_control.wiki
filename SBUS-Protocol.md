@@ -38,6 +38,7 @@ shhhhhhhhpss | s 1.0 1.1 1.2 1.3 1.4 1.5 1.6 1.7 pss | s 1.8 1.9 1.10 2.1 2.2 2.
 ```
 
 The following image shows the beginning of an inverted SBUS message (i.e. normal serial) on the oscilloscope:
+
 [[https://github.com/uzh-rpg/rpg_quadrotor_control/wiki/images/sbus_oscilloscope.jpg|alt=sbus_oscilloscope]]
 
 #### Channel Values
