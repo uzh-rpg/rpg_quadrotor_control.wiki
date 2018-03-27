@@ -21,3 +21,7 @@ After this, you can embed the images with
 ## Contribute to the Code
 
 Simply, fork this repository (or create a branch if you are a collaborator), make your changes, and send us a pull request with them.
+
+## Found a Bug?
+
+Either fix it yourself and open a pull request or [open an issue](https://github.com/uzh-rpg/rpg_quadrotor_control/issues)
