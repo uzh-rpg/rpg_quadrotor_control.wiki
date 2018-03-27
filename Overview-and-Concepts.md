@@ -50,7 +50,41 @@ Additionally, the SBUS bridge publishes the received SBUS commands from an RC re
 If you implement your own bridge, **obey these conventions** to ensure compatibility with our framework.
 
 ## Trajectory Generation Framework
-  * Should be re-implemented from scratch
-  * Use helpers!
+
+We provide a small [trajectory generation framework](https://github.com/uzh-rpg/rpg_quadrotor_control/tree/master/trajectory_planning), which is mostly used to generate polynomial trajectories.
+It is in a state where it should be re-implemented form scratch but ain't nobody got time for this?
+If you do, send me a pull request.
+
+To generate trajectories, us the [trajectory generation helpers](https://github.com/uzh-rpg/rpg_quadrotor_control/tree/master/trajectory_planning/trajectory_generation_helper) which return sampled trajectories as [trajectory objects](https://github.com/uzh-rpg/rpg_quadrotor_common/blob/master/quadrotor_common/include/quadrotor_common/trajectory.h).
+These can then e.g. directly be sent to the autopilot by calling the autopilot helper's [sendTrajectory](https://github.com/uzh-rpg/rpg_quadrotor_control/blob/master/control/autopilot/include/autopilot/autopilot_helper.h) method.
+Additionally to polynomials, the helpers allow you to design [circle trajectories](https://github.com/uzh-rpg/rpg_quadrotor_control/blob/master/trajectory_planning/trajectory_generation_helper/include/trajectory_generation_helper/circle_trajectory_helper.h) (check out its [implementation](https://github.com/uzh-rpg/rpg_quadrotor_control/blob/master/trajectory_planning/trajectory_generation_helper/src/circle_trajectory_helper.cpp) for explanations of the parameters).
+Both of these trajectory helpers do not fill the orientation and heading fields of the sampled [trajectory points](https://github.com/uzh-rpg/rpg_quadrotor_common/blob/master/quadrotor_common/include/quadrotor_common/trajectory_point.h)!
+You can add a heading trajectory to an existing trajectory object with the [heading trajectory helper](https://github.com/uzh-rpg/rpg_quadrotor_control/blob/master/trajectory_planning/trajectory_generation_helper/include/trajectory_generation_helper/heading_trajectory_helper.h). 
 
 ## Manual flight assistant
+
+The [manual flight assistant](https://github.com/uzh-rpg/rpg_quadrotor_control/tree/master/utils/manual_flight_assistant) receives inputs from a joypad or a remote control to command the autopilot with velocity commands as described in [[Basic Usage|Basic-Usage]].
+
+#### Subscribed Topics
+
+* joy ([sensor_msgs/Joy](http://docs.ros.org/api/sensor_msgs/html/msg/Joy.html))
+
+  Published by a [joy node](http://wiki.ros.org/joy) and used to manually command velocities to the quadrotor.
+
+* received_sbus_message ([sbus_bridge/SbusRosMessage]())
+
+  Published by the [[SBUS bridge|SBUS-Bridge-Overview]] and can be used to command the quadrotor as with a joypad with a remote control.
+
+#### Published Topics
+
+  * autopilot/start ([std_msgs/Empty](http://docs.ros.org/api/std_msgs/html/msg/Empty.html))
+
+  Sends a start command to the autopilot. (Mapped as described in [[Basic Usage|Basic-Usage]])
+
+  * autopilot/land ([std_msgs/Empty](http://docs.ros.org/api/std_msgs/html/msg/Empty.html))
+
+  Sends a land command to the autopilot. (Mapped as described in [[Basic Usage|Basic-Usage]])
+
+  * autopilot/velocity_command ([geometry_msgs/TwistStamped](http://docs.ros.org/api/geometry_msgs/html/msg/TwistStamped.html))
+
+  Sends velocity commands to the autopilot.
