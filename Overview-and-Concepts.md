@@ -4,7 +4,7 @@
 * **Autopilot:** The [autopilot](https://github.com/uzh-rpg/rpg_quadrotor_control/tree/master/control/autopilot) contains a [position controller](https://github.com/uzh-rpg/rpg_quadrotor_control/tree/master/control/position_controller) and a state machine and executes whatever the user requests form the quadrotor, such as going to a pose or executing a trajectory, etc.
 * **Bridge:** A bridge is the interface between the autopilot and a low-level controller. In our framework, the [[SBUS bridge|SBUS-Bridge-Overview]] is the interface that takes [control command messages](https://github.com/uzh-rpg/rpg_quadrotor_common/blob/master/quadrotor_msgs/msg/ControlCommand.msg) from the autopilot and communicates them as SBUS messages to an FPV flight controller which runs a low-level controller in its [[Betaflight Firmware|Betaflight-Firmware]].
 
-## Autopilot functionality
+## Autopilot
   * States (link to header)
   * Contains a position controller as described in paper (link RAL18)
   * What it can receive (commands, start, land, force hover, off)
