@@ -6,8 +6,8 @@
 
 ## State Estimate
 
-* message type
-* distinction in autopilot behavior based on frame id
+You have to provide a state estimate in form of a [nav_msgs/Odometry](http://docs.ros.org/api/nav_msgs/html/msg/Odometry.html) message to the `autopilot/state_estimate` topic. **Note** that the autopilot's behavior changes during start and land depending on the `frame_id` set in the odometry message's header as described below.
+Also not that the high-level control loop of the autopilot is triggered by the state estimate so it needs to be throttled to a desired rate as described below.
 
 ## Autopilot
 
