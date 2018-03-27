@@ -4,15 +4,47 @@
 * **Autopilot:** The [autopilot](https://github.com/uzh-rpg/rpg_quadrotor_control/tree/master/control/autopilot) contains a [position controller](https://github.com/uzh-rpg/rpg_quadrotor_control/tree/master/control/position_controller) and a state machine and executes whatever the user requests form the quadrotor, such as going to a pose or executing a trajectory, etc.
 * **Bridge:** A bridge is the interface between the autopilot and a low-level controller. In our framework, the [[SBUS bridge|SBUS-Bridge-Overview]] is the interface that takes [control command messages](https://github.com/uzh-rpg/rpg_quadrotor_common/blob/master/quadrotor_msgs/msg/ControlCommand.msg) from the autopilot and communicates them as SBUS messages to an FPV flight controller which runs a low-level controller in its [[Betaflight Firmware|Betaflight-Firmware]].
 
+## State Estimate
+
+* message type
+* distinction in autopilot behavior based on frame id
+
 ## Autopilot
-  * States (link to header)
-  * Contains a position controller as described in paper (link RAL18)
-  * What it can receive (commands, start, land, force hover, off)
-  * Feedback messages
+
+As the name suggests, the [autopilot](https://github.com/uzh-rpg/rpg_quadrotor_control/tree/master/control/autopilot) controls a quadrotor for you and accepts various user inputs.
+It contains a state machine that switches [states](https://github.com/uzh-rpg/rpg_quadrotor_control/blob/master/control/autopilot/include/autopilot/autopilot_states.h) depending on the action it should execute.
+It will not allow you to switch between different command inputs in an unsafe way, e.g. it rejects any other commands while it is executing a trajectory.
+The autopilot contains a [position controller](https://github.com/uzh-rpg/rpg_quadrotor_control/tree/master/control/position_controller) which implements the methods presented in our [RA-L 18 paper](http://rpg.ifi.uzh.ch/docs/RAL18_Faessler.pdf).
+
+#### Subscribed Topics
+
+* autopilot/state_estimate ([nav_msgs/Odometry](http://docs.ros.org/api/nav_msgs/html/msg/Odometry.html))
+* low_level_feedback ([quadrotor_msgs/LowLevelFeedback](https://github.com/uzh-rpg/rpg_quadrotor_common/blob/master/quadrotor_msgs/msg/LowLevelFeedback.msg))
+* autopilot/pose_command ([geometry_msgs/PoseStamped](http://docs.ros.org/api/geometry_msgs/html/msg/PoseStamped.html))
+* autopilot/velocity_command ([geometry_msgs/TwistStamped](http://docs.ros.org/api/geometry_msgs/html/msg/TwistStamped.html))
+* autopilot/reference_state ([quadrotor_msgs/TrajectoryPoint](https://github.com/uzh-rpg/rpg_quadrotor_common/blob/master/quadrotor_msgs/msg/TrajectoryPoint.msg))
+* autopilot/trajectory ([quadrotor_msgs/Trajectory](https://github.com/uzh-rpg/rpg_quadrotor_common/blob/master/quadrotor_msgs/msg/Trajectory.msg))
+* autopilot/control_command_input ([quadrotor_msgs/ControlCommand](https://github.com/uzh-rpg/rpg_quadrotor_common/blob/master/quadrotor_msgs/msg/ControlCommand.msg))
+* autopilot/start ([std_msgs/Empty](http://docs.ros.org/api/std_msgs/html/msg/Empty.html))
+* autopilot/force_hover ([std_msgs/Empty](http://docs.ros.org/api/std_msgs/html/msg/Empty.html))
+* autopilot/land ([std_msgs/Empty](http://docs.ros.org/api/std_msgs/html/msg/Empty.html))
+* autopilot/off ([std_msgs/Empty](http://docs.ros.org/api/std_msgs/html/msg/Empty.html))
+
+#### Published Topics
+
+* control_command ([quadrotor_msgs/ControlCommand](https://github.com/uzh-rpg/rpg_quadrotor_common/blob/master/quadrotor_msgs/msg/ControlCommand.msg))
+
+  Control command that is sent to the bridge.
+
+* autopilot/feedback ([quadrotor_msgs/AutopilotFeedback](https://github.com/uzh-rpg/rpg_quadrotor_common/blob/master/quadrotor_msgs/msg/AutopilotFeedback.msg))
+
+  Feedback message that is e.g. subscribed to by the [quadrotor gui](https://github.com/uzh-rpg/rpg_quadrotor_control/tree/master/gui/rqt_quad_gui) to display feedback as described in [[Basic Usage|Basic-Usage]].
+
+#### Good to Know
   * Triggered on state estimate (needs to be throttled, careful with topic throttler)
   * How trajectory is interpolated
   * command feed through is disabled by default
-  * 
+
 ## Autopilot Helper
 
 The [autopilot helper](https://github.com/uzh-rpg/rpg_quadrotor_control/blob/master/control/autopilot/include/autopilot/autopilot_helper.h) is a class that should be used for **any** interaction of a custom node with the autopilot.
