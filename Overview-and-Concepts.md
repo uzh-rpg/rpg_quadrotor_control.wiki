@@ -14,21 +14,54 @@
 As the name suggests, the [autopilot](https://github.com/uzh-rpg/rpg_quadrotor_control/tree/master/control/autopilot) controls a quadrotor for you and accepts various user inputs.
 It contains a state machine that switches [states](https://github.com/uzh-rpg/rpg_quadrotor_control/blob/master/control/autopilot/include/autopilot/autopilot_states.h) depending on the action it should execute.
 It will not allow you to switch between different command inputs in an unsafe way, e.g. it rejects any other commands while it is executing a trajectory.
+When it is done with executing a certain action it goes back to a hover state.
 The autopilot contains a [position controller](https://github.com/uzh-rpg/rpg_quadrotor_control/tree/master/control/position_controller) which implements the methods presented in our [RA-L 18 paper](http://rpg.ifi.uzh.ch/docs/RAL18_Faessler.pdf).
 
 #### Subscribed Topics
 
 * autopilot/state_estimate ([nav_msgs/Odometry](http://docs.ros.org/api/nav_msgs/html/msg/Odometry.html))
+
+  The state estimate has to be provided as an Odometry message. The autopilot has different behaviour depending on the `header/frame_id` field. If the field is `vision`, the autopilot goes directly to hover upon receiving a `start` command. Upon receiving a `land` command it goes straight down with a constant velocity forever or until stopped. For any other `frame_id` the autopilot assumes that the ground is at zero height and does a take off routine upon receiving a `start` command if the quadrotor starts below a certain height threshold and goes directly to hover otherwise. Upon receiving a `land`, for a non vision `frame_id` the autopilot makes the quadrotor go down to an almost zero height and then ramps down the propellers and switches off.
+
 * low_level_feedback ([quadrotor_msgs/LowLevelFeedback](https://github.com/uzh-rpg/rpg_quadrotor_common/blob/master/quadrotor_msgs/msg/LowLevelFeedback.msg))
+
+  The low-level feedback is received from the bridge and contained in the autopilot feedback that is published by the autopilot. It also tells the autopilot if the quadrotor was taken over manually by a remote control.
+
 * autopilot/pose_command ([geometry_msgs/PoseStamped](http://docs.ros.org/api/geometry_msgs/html/msg/PoseStamped.html))
+
+  Commands the autopilot to go to the requested pose in world coordinates. The autopilot generates a polynomial trajectory with constant heading rate to the target location and executes it.
+
 * autopilot/velocity_command ([geometry_msgs/TwistStamped](http://docs.ros.org/api/geometry_msgs/html/msg/TwistStamped.html))
+
+  Command the autopilot to apply a certain velocity in world coordinates. To avoid jumps this input is filtered.
+
 * autopilot/reference_state ([quadrotor_msgs/TrajectoryPoint](https://github.com/uzh-rpg/rpg_quadrotor_common/blob/master/quadrotor_msgs/msg/TrajectoryPoint.msg))
+
+  If desired one can generate a trajectory in world coordinates, sample it, and send it to this topic at the sampling frequency. It is recommended to send the entire trajectory instead.
+
 * autopilot/trajectory ([quadrotor_msgs/Trajectory](https://github.com/uzh-rpg/rpg_quadrotor_common/blob/master/quadrotor_msgs/msg/Trajectory.msg))
+
+  On this topic, entire trajectories in world coordinates can be sent to the autopilot. Upon receiving a trajectory, the autopilot starts executing it. It rejects trajectories that start from a position too far away from the current position. The autopilot keeps a queue of trajectories so while it is executing a trajectory, new trajectory segments can be sent to the autopilot which are executed consecutively but only if there are no position jumps in between them.
+
 * autopilot/control_command_input ([quadrotor_msgs/ControlCommand](https://github.com/uzh-rpg/rpg_quadrotor_common/blob/master/quadrotor_msgs/msg/ControlCommand.msg))
+
+  This enables to compute control commands and have the autopilot feed them through to the bridge. In the [default parameters](https://github.com/uzh-rpg/rpg_quadrotor_control/blob/master/control/autopilot/parameters/default.yaml), this feature is disabled.
+
 * autopilot/start ([std_msgs/Empty](http://docs.ros.org/api/std_msgs/html/msg/Empty.html))
+
+  Sends a start command. The behavior depends on the available state estimate (see above).
+
 * autopilot/force_hover ([std_msgs/Empty](http://docs.ros.org/api/std_msgs/html/msg/Empty.html))
+
+  Forces the autopilot to abort any action and go to a hover state. This also empties the trajectory queue.
+
 * autopilot/land ([std_msgs/Empty](http://docs.ros.org/api/std_msgs/html/msg/Empty.html))
+
+  Sends a land command. The behavior depends on the available state estimate (see above).
+
 * autopilot/off ([std_msgs/Empty](http://docs.ros.org/api/std_msgs/html/msg/Empty.html))
+
+  Sends an off command. At any point this stops the motors of the quadrotors immediately. Be careful, when used in mid air the quadrotor will fall out of the sky!
 
 #### Published Topics
 
@@ -41,9 +74,10 @@ The autopilot contains a [position controller](https://github.com/uzh-rpg/rpg_qu
   Feedback message that is e.g. subscribed to by the [quadrotor gui](https://github.com/uzh-rpg/rpg_quadrotor_control/tree/master/gui/rqt_quad_gui) to display feedback as described in [[Basic Usage|Basic-Usage]].
 
 #### Good to Know
-  * Triggered on state estimate (needs to be throttled, careful with topic throttler)
-  * How trajectory is interpolated
-  * command feed through is disabled by default
+
+* The control loop of the autopilot is triggered by receiving a state estimate message. This enables having a minimum latency from measurement to control action. Therefore, the state estimate has to be throttled down to the desired rate at which the control should run. **Attention:** Be careful when using a [topic_tools/throttle](http://wiki.ros.org/topic_tools/throttle) for this since you might end up with the wrong message rate as e.g. discussed in [this issue](https://github.com/ros/ros_comm/issues/560).
+
+* Since you can send sampled trajectories to the autopilot, the sampling frequency might not match the frequency of the state estimate and therefore of the control loop. The autopilot therefore linearly interpolates between the trajectory samples.
 
 ## Autopilot Helper
 
