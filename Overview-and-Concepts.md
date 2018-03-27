@@ -13,11 +13,14 @@
   * How trajectory is interpolated
   * command feed through is disabled by default
   * 
-* Autopilot Helper functionality
-* Bridge functionality
+## Autopilot Helper
+
+## Bridge
   * What it receives (arm, control command)
   * Feedback messages
-* Trajectory generation framework
+
+## Trajectory Generation Framework
   * Should be re-implemented from scratch
   * Use helpers!
-* Manual flight assistant
+
+## Manual flight assistant
