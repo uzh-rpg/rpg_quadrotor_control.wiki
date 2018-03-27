@@ -22,8 +22,32 @@ The autopilot helper provides methods to get basically any information that is c
 Check out our [integration test](https://github.com/uzh-rpg/rpg_quadrotor_control/blob/master/test/rpg_quadrotor_integration_test/src/rpg_quadrotor_integration_test.cpp) for examples how the autopilot helper can be used.
 
 ## Bridge
-  * What it receives (arm, control command)
-  * Feedback messages
+
+A bridge is the interface that communicates control commands from the autopilot to the low level controller, such as our [[SBUS bridge|SBUS-Bridge-Overview]] that communicates with an FPV flight controller.
+The interaction with the bridge happens to through ROS topics with the following conventions:
+
+#### Subscribed Topics
+
+* bridge/arm ([std_msgs/Bool](http://docs.ros.org/api/std_msgs/html/msg/Bool.html))
+
+    In order to be allowed to forward control commands to the low-level controller, a bridge needs to once receive a boolean which is true on this topic.
+
+* control_command ([quadrotor_msgs/ControlCommand](https://github.com/uzh-rpg/rpg_quadrotor_common/blob/master/quadrotor_msgs/msg/ControlCommand.msg))
+
+  These are the control commands published by the autopilot.
+
+* battery_voltage ([std_msgs/Float32](http://docs.ros.org/api/std_msgs/html/msg/Float32.html))
+
+  The bridge should receive the measured battery voltage on this topic as a float value. In our case this is published by our [voltage reader](https://github.com/uzh-rpg/rpg_single_board_io/blob/master/include/rpg_single_board_io/voltage_reader.h) in case of measuring the battery voltage by an ADC on an onboard single board computer.
+
+#### Published Topics
+
+* low_level_feedback ([quadrotor_msgs/LowLevelFeedback](https://github.com/uzh-rpg/rpg_quadrotor_common/blob/master/quadrotor_msgs/msg/LowLevelFeedback.msg))
+
+  This message contains all relevant feedback from the low level controller. It is also subscribed to by the autopilot and later contained in the [autopilot feedback message](https://github.com/uzh-rpg/rpg_quadrotor_common/blob/master/quadrotor_msgs/msg/AutopilotFeedback.msg) published by the autopilot.
+
+Additionally, the SBUS bridge publishes the received SBUS commands from an RC receiver but they are only used as potential feedback and are not required by our framework.
+If you implement your own bridge, **obey these conventions** to ensure compatibility with our framework.
 
 ## Trajectory Generation Framework
   * Should be re-implemented from scratch
