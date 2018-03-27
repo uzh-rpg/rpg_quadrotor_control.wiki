@@ -15,6 +15,12 @@
   * 
 ## Autopilot Helper
 
+The [autopilot helper](https://github.com/uzh-rpg/rpg_quadrotor_control/blob/master/control/autopilot/include/autopilot/autopilot_helper.h) is a class that should be used for **any** interaction of a custom node with the autopilot.
+It contains a subscriber to the [autopilot feedback](https://github.com/uzh-rpg/rpg_quadrotor_common/blob/master/quadrotor_msgs/msg/AutopilotFeedback.msg) and publishers to all the topics the autopilot subscribes to.
+The autopilot helper provides methods to get basically any information that is contained in the [autopilot feedback message](https://github.com/uzh-rpg/rpg_quadrotor_common/blob/master/quadrotor_msgs/msg/AutopilotFeedback.msg) and it provides methods to send any kind of command that the autopilot accepts, such as velocity commands, pose commands, trajectories etc.
+
+Check out our [integration test](https://github.com/uzh-rpg/rpg_quadrotor_control/blob/master/test/rpg_quadrotor_integration_test/src/rpg_quadrotor_integration_test.cpp) for examples how the autopilot helper can be used.
+
 ## Bridge
   * What it receives (arm, control command)
   * Feedback messages
