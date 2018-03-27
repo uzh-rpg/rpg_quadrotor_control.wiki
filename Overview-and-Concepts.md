@@ -1,6 +1,7 @@
 * Nomenclature: Autopilot, Bridge, Low-Level, High-Level
 * Autopilot functionality
   * States (link to header)
+  * Contains a position controller as described in paper (link RAL18)
   * What it can receive (commands, start, land, force hover, off)
   * Feedback messages
   * Triggered on state estimate (needs to be throttled, careful with topic throttler)
@@ -14,3 +15,4 @@
 * Trajectory generation framework
   * Should be re-implemented from scratch
   * Use helpers!
+* Manual flight assistant
