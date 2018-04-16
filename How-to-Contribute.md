@@ -1,6 +1,6 @@
 ## Have Questions?
 
-If you have questions or problems with this framework, please use the [issue tracker](https://github.com/uzh-rpg/rpg_quadrotor_control/wiki/RPG-Quadrotor-Setup). Please don't send us emails since they might not be answered.
+If you have questions or problems with this framework, please use the [issue tracker](https://github.com/uzh-rpg/rpg_quadrotor_control/issues). Please don't send us emails since they might not be answered.
 
 ## Contribute to the Wiki
 
