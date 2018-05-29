@@ -73,9 +73,9 @@ Add sourcing of your catkin workspace to your `.bashrc` file:
 echo "source ~/catkin_ws/devel/setup.bash" >> ~/.bashrc
 source ~/.bashrc
 ```
-If you are using the [sbus_bridge](https://github.com/uzh-rpg/rpg_quadrotor_control/tree/master/bridges/sbus_bridge), add your user to the dialout group:
+If you are using the [sbus_bridge](https://github.com/uzh-rpg/rpg_quadrotor_control/tree/master/bridges/sbus_bridge), add your user to the dialout group (note that you need to log out and log back in for the change to take effect):
 ```
-sudo usermod -aG dialout $USER (note that you need to log out and log back in for the change to take effect)
+sudo usermod -aG dialout $USER 
 ```
 If you are using GPIO or ADC functionalities from the [rpg_single_board_io](https://github.com/uzh-rpg/rpg_single_board_io) repository, follow the set up instructions in its [readme](https://github.com/uzh-rpg/rpg_single_board_io/blob/master/README.md).
 
