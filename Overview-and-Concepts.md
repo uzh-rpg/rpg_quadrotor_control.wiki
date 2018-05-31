@@ -118,10 +118,10 @@ If you implement your own bridge, **obey these conventions** to ensure compatibi
 ## Trajectory Generation Framework
 
 We provide a small [trajectory generation framework](https://github.com/uzh-rpg/rpg_quadrotor_control/tree/master/trajectory_planning), which is mostly used to generate polynomial trajectories.
-It is in a state where it should be re-implemented form scratch but ain't nobody got time for this?
+It is in a state where it should be re-implemented from scratch but ain't nobody got time for this?
 If you do, send me a pull request.
 
-To generate trajectories, us the [trajectory generation helpers](https://github.com/uzh-rpg/rpg_quadrotor_control/tree/master/trajectory_planning/trajectory_generation_helper) which return sampled trajectories as [trajectory objects](https://github.com/uzh-rpg/rpg_quadrotor_common/blob/master/quadrotor_common/include/quadrotor_common/trajectory.h).
+To generate trajectories, use the [trajectory generation helpers](https://github.com/uzh-rpg/rpg_quadrotor_control/tree/master/trajectory_planning/trajectory_generation_helper) which return sampled trajectories as [trajectory objects](https://github.com/uzh-rpg/rpg_quadrotor_common/blob/master/quadrotor_common/include/quadrotor_common/trajectory.h).
 These can then e.g. directly be sent to the autopilot by calling the autopilot helper's [sendTrajectory](https://github.com/uzh-rpg/rpg_quadrotor_control/blob/master/control/autopilot/include/autopilot/autopilot_helper.h) method.
 Additionally to polynomials, the helpers allow you to design [circle trajectories](https://github.com/uzh-rpg/rpg_quadrotor_control/blob/master/trajectory_planning/trajectory_generation_helper/include/trajectory_generation_helper/circle_trajectory_helper.h) (check out its [implementation](https://github.com/uzh-rpg/rpg_quadrotor_control/blob/master/trajectory_planning/trajectory_generation_helper/src/circle_trajectory_helper.cpp) for explanations of the parameters).
 Both of these trajectory helpers do not fill the orientation and heading fields of the sampled [trajectory points](https://github.com/uzh-rpg/rpg_quadrotor_common/blob/master/quadrotor_common/include/quadrotor_common/trajectory_point.h)!
