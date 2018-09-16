@@ -6,7 +6,7 @@ When building a quadrotor with the components of the [[RPG Quadrotor Setup|RPG-Q
 
 [Full resolution image as PDF](https://github.com/uzh-rpg/rpg_quadrotor_control/wiki/images/SBUS_wiring.pdf)
 
-As shown in the image, due to active breaking of the ESCs, we recommend using a capacity on the battery supply voltage to filter the voltage.
+As shown in the image, due to active breaking of the ESCs, we recommend using a capacitor on the battery supply voltage to filter the voltage.
 The XSR receiver needs to be hacked to get the uninverted SBUS signal as described on the [[RC Setup|RC-Setup]] page.
 
 To measure the battery voltage on an ADC of a single board computer, a custom voltage divider can be build from two resistors as shown below:
